@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Silkscreen:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Anton", sans-serif;
+  --font-pixel: "Silkscreen", cursive;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-glitch-cyan: #00f3ff;
+  --color-glitch-magenta: #ff00ff;
+  --color-glitch-black: #000000;
+  --color-glitch-white: #ffffff;
+}
+
+@layer base {
+  body {
+    @apply bg-glitch-black text-glitch-white font-mono overflow-hidden;
+    background-image: 
+      linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%),
+      linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+    background-size: 100% 2px, 3px 100%;
+  }
+}
+
+/* Screen Tearing Animation */
+@keyframes tear {
+  0% { transform: translateX(0) skewX(0deg); }
+  2% { transform: translateX(-5px) skewX(5deg); }
+  4% { transform: translateX(5px) skewX(-5deg); }
+  6% { transform: translateX(0) skewX(0deg); }
+  100% { transform: translateX(0) skewX(0deg); }
+}
+
+.glitch-tear {
+  animation: tear 4s infinite;
+}
+
+/* Static Noise Overlay */
+.static-noise {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('https://grainy-gradients.vercel.app/noise.svg');
+  opacity: 0.05;
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* Brutalist Borders */
+.brutal-border {
+  border: 2px solid var(--color-glitch-white);
+  box-shadow: 4px 4px 0px var(--color-glitch-cyan);
+}
+
+.brutal-border-magenta {
+  border: 2px solid var(--color-glitch-white);
+  box-shadow: 4px 4px 0px var(--color-glitch-magenta);
+}
+
+/* Marquee Animation */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  animation: marquee 15s linear infinite;
+  white-space: nowrap;
+}
+
+.pixel-text {
+  font-family: var(--font-pixel);
+}
+
+.display-text {
+  font-family: var(--font-display);
+}
